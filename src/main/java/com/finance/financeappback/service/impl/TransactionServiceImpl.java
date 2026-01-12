@@ -6,6 +6,7 @@ import com.finance.financeappback.dto.TransactionDTO;
 import com.finance.financeappback.dto.TransactionRequest;
 import com.finance.financeappback.exception.InsufficientBalanceException;
 import com.finance.financeappback.exception.ResourceNotFoundException;
+import com.finance.financeappback.mapper.EntityMapper;
 import com.finance.financeappback.model.Account;
 import com.finance.financeappback.model.Transaction;
 import com.finance.financeappback.model.TransactionType;
@@ -25,6 +26,9 @@ public class TransactionServiceImpl implements TransactionService {
 
     @Autowired
     private AccountRepository accountRepository;
+
+    @Autowired
+    private EntityMapper mapper;
 
     @Override
     @Transactional
@@ -75,16 +79,6 @@ public class TransactionServiceImpl implements TransactionService {
         Transaction savedTransaction = transactionRepository.save(transaction);
         accountRepository.save(account);
 
-        return mapToDTO(savedTransaction);
-    }
-
-    private TransactionDTO mapToDTO(Transaction transaction) {
-        TransactionDTO dto = new TransactionDTO();
-        dto.setId(transaction.getId());
-        dto.setType(transaction.getType().name());
-        dto.setAmount(transaction.getAmount());
-        dto.setCreatedAt(transaction.getCreatedAt());
-        dto.setAccountId(transaction.getAccount().getId());
-        return dto;
+        return mapper.toTransactionDTO(savedTransaction);
     }
 }
