@@ -6,7 +6,6 @@ import com.finance.financeappback.exception.ResourceNotFoundException;
 import com.finance.financeappback.mapper.EntityMapper;
 import com.finance.financeappback.model.Account;
 import com.finance.financeappback.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -15,11 +14,13 @@ import java.time.LocalDateTime;
 @Service
 public class AccountServiceImpl implements AccountService {
 
-    @Autowired
-    private AccountRepository accountRepository;
+    private final AccountRepository accountRepository;
+    private final EntityMapper mapper;
 
-    @Autowired
-    private EntityMapper mapper;
+    public AccountServiceImpl(AccountRepository accountRepository, EntityMapper mapper) {
+        this.accountRepository = accountRepository;
+        this.mapper = mapper;
+    }
 
     @Override
     public AccountDTO getAccountById(Long id) {

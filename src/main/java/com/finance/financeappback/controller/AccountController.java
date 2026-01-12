@@ -2,7 +2,6 @@ package com.finance.financeappback.controller;
 
 import com.finance.financeappback.dto.AccountDTO;
 import com.finance.financeappback.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,8 +9,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/accounts")
 public class AccountController {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
+
+    public AccountController(AccountService accountService) {
+        this.accountService = accountService;
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<AccountDTO> getAccount(@PathVariable Long id) {

@@ -11,7 +11,6 @@ import com.finance.financeappback.model.Account;
 import com.finance.financeappback.model.Transaction;
 import com.finance.financeappback.model.TransactionType;
 import com.finance.financeappback.service.TransactionService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,14 +20,17 @@ import java.time.LocalDateTime;
 @Service
 public class TransactionServiceImpl implements TransactionService {
 
-    @Autowired
-    private TransactionRepository transactionRepository;
+    private final TransactionRepository transactionRepository;
+    private final AccountRepository accountRepository;
+    private final EntityMapper mapper;
 
-    @Autowired
-    private AccountRepository accountRepository;
-
-    @Autowired
-    private EntityMapper mapper;
+    public TransactionServiceImpl(TransactionRepository transactionRepository,
+            AccountRepository accountRepository,
+            EntityMapper mapper) {
+        this.transactionRepository = transactionRepository;
+        this.accountRepository = accountRepository;
+        this.mapper = mapper;
+    }
 
     @Override
     @Transactional

@@ -1,7 +1,6 @@
 package com.finance.financeappback.config;
 
 import com.finance.financeappback.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -10,8 +9,11 @@ import java.math.BigDecimal;
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
+
+    public DataInitializer(AccountService accountService) {
+        this.accountService = accountService;
+    }
 
     @Override
     public void run(String... args) throws Exception {
