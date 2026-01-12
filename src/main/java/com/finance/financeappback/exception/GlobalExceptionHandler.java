@@ -27,9 +27,9 @@ public class GlobalExceptionHandler {
 
                 ApiResponse<Object> response = ApiResponse.error(
                                 HttpStatus.BAD_REQUEST.value(),
-                                "Insufficient Balance",
+                                "Saldo Insuficiente",
                                 ex.getMessage(),
-                                "INSUFFICIENT_BALANCE");
+                                "SALDO_INSUFICIENTE");
                 return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
 

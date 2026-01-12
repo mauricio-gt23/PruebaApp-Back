@@ -38,7 +38,7 @@ public class TransactionServiceImpl implements TransactionService {
         // 1. Validar que la cuenta existe
         Account account = accountRepository.findById(request.getAccountId())
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Account not found with id: " + request.getAccountId()));
+                        "Cuenta no encontrada con id: " + request.getAccountId()));
 
         // 2. Validar tipo de transacción
         TransactionType type;
@@ -46,7 +46,7 @@ public class TransactionServiceImpl implements TransactionService {
             type = TransactionType.valueOf(request.getType().toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(
-                    "Invalid transaction type. Must be DEPOSIT or WITHDRAWAL");
+                    "Tipo de transacción inválido. Debe ser DEPOSIT o WITHDRAWAL");
         }
 
         // 3. REGLA 1: Monto ya validado en DTO (@DecimalMin)
@@ -56,8 +56,8 @@ public class TransactionServiceImpl implements TransactionService {
         if (type == TransactionType.WITHDRAWAL) {
             if (account.getBalance().compareTo(amount) < 0) {
                 throw new InsufficientBalanceException(
-                        "Insufficient balance. Current balance: " + account.getBalance() +
-                                ", Requested amount: " + amount);
+                        "Saldo insuficiente. Saldo actual: " + account.getBalance() +
+                                ", Monto solicitado: " + amount);
             }
         }
 

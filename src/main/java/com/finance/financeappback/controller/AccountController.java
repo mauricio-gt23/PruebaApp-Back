@@ -19,7 +19,7 @@ public class AccountController {
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<AccountDTO>> getAccount(@PathVariable Long id) {
         AccountDTO account = accountService.getAccountById(id);
-        ApiResponse<AccountDTO> response = ApiResponse.success(account, "Account retrieved successfully");
+        ApiResponse<AccountDTO> response = ApiResponse.success(account, "Cuenta consultada exitosamente");
         return ResponseEntity.ok(response);
     }
 }

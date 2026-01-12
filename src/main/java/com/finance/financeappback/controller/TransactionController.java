@@ -24,7 +24,7 @@ public class TransactionController {
             @Valid @RequestBody TransactionRequest request) {
 
         TransactionDTO transaction = transactionService.registerTransaction(request);
-        ApiResponse<TransactionDTO> response = ApiResponse.created(transaction, "Transaction registered successfully");
+        ApiResponse<TransactionDTO> response = ApiResponse.created(transaction, "Transacción registrada exitosamente");
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

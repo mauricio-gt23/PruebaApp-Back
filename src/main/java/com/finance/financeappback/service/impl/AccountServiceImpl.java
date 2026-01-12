@@ -25,7 +25,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public AccountDTO getAccountById(Long id) {
         Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta no encontrada con id: " + id));
 
         return mapper.toAccountDTO(account);
     }

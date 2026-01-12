@@ -14,13 +14,13 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class TransactionRequest {
 
-    @NotNull(message = "Account ID is required")
+    @NotNull(message = "El ID de la cuenta es requerido")
     private Long accountId;
 
-    @NotBlank(message = "Transaction type is required")
-    private String type; // "DEPOSIT" or "WITHDRAWAL"
+    @NotBlank(message = "El tipo de transacción es requerido")
+    private String type; // "DEPOSIT" o "WITHDRAWAL"
 
-    @NotNull(message = "Amount is required")
-    @DecimalMin(value = "0.01", message = "Amount must be greater than zero")
+    @NotNull(message = "El monto es requerido")
+    @DecimalMin(value = "0.01", message = "El monto debe ser mayor a cero")
     private BigDecimal amount; // REGLA 1: Monto debe ser mayor a cero
 }
