@@ -1,5 +1,6 @@
 package com.finance.financeappback.controller;
 
+import com.finance.financeappback.dto.ApiResponse;
 import com.finance.financeappback.dto.TransactionDTO;
 import com.finance.financeappback.dto.TransactionRequest;
 import com.finance.financeappback.service.TransactionService;
@@ -19,10 +20,11 @@ public class TransactionController {
     }
 
     @PostMapping
-    public ResponseEntity<TransactionDTO> registerTransaction(
+    public ResponseEntity<ApiResponse<TransactionDTO>> registerTransaction(
             @Valid @RequestBody TransactionRequest request) {
 
         TransactionDTO transaction = transactionService.registerTransaction(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(transaction);
+        ApiResponse<TransactionDTO> response = ApiResponse.created(transaction, "Transaction registered successfully");
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

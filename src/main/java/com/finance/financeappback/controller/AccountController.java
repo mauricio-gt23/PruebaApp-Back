@@ -1,6 +1,7 @@
 package com.finance.financeappback.controller;
 
 import com.finance.financeappback.dto.AccountDTO;
+import com.finance.financeappback.dto.ApiResponse;
 import com.finance.financeappback.service.AccountService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +17,9 @@ public class AccountController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountDTO> getAccount(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<AccountDTO>> getAccount(@PathVariable Long id) {
         AccountDTO account = accountService.getAccountById(id);
-        return ResponseEntity.ok(account);
+        ApiResponse<AccountDTO> response = ApiResponse.success(account, "Account retrieved successfully");
+        return ResponseEntity.ok(response);
     }
 }
