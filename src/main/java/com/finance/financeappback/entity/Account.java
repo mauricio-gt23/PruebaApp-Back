@@ -1,4 +1,4 @@
-package com.finance.financeappback.model;
+package com.finance.financeappback.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

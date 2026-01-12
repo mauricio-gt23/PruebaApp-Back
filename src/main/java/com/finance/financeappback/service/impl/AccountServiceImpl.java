@@ -4,7 +4,7 @@ import com.finance.financeappback.dao.AccountRepository;
 import com.finance.financeappback.dto.AccountDTO;
 import com.finance.financeappback.exception.ResourceNotFoundException;
 import com.finance.financeappback.mapper.EntityMapper;
-import com.finance.financeappback.model.Account;
+import com.finance.financeappback.entity.Account;
 import com.finance.financeappback.service.AccountService;
 import org.springframework.stereotype.Service;
 

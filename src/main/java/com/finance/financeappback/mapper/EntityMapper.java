@@ -2,8 +2,8 @@ package com.finance.financeappback.mapper;
 
 import com.finance.financeappback.dto.AccountDTO;
 import com.finance.financeappback.dto.TransactionDTO;
-import com.finance.financeappback.model.Account;
-import com.finance.financeappback.model.Transaction;
+import com.finance.financeappback.entity.Account;
+import com.finance.financeappback.entity.Transaction;
 import org.springframework.stereotype.Component;
 
 @Component

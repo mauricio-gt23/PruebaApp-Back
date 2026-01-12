@@ -1,6 +1,6 @@
 package com.finance.financeappback.dao;
 
-import com.finance.financeappback.model.Account;
+import com.finance.financeappback.entity.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
