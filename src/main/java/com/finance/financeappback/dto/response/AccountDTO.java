@@ -1,4 +1,4 @@
-package com.finance.financeappback.dto;
+package com.finance.financeappback.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,11 +10,10 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TransactionDTO {
+public class AccountDTO {
 
     private Long id;
-    private String type;
-    private BigDecimal amount;
+    private String accountNumber;
+    private BigDecimal balance;
     private LocalDateTime createdAt;
-    private Long accountId;
 }

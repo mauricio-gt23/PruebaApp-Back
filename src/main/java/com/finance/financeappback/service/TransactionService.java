@@ -1,7 +1,7 @@
 package com.finance.financeappback.service;
 
-import com.finance.financeappback.dto.TransactionDTO;
-import com.finance.financeappback.dto.TransactionRequest;
+import com.finance.financeappback.dto.response.TransactionDTO;
+import com.finance.financeappback.dto.request.TransactionRequest;
 
 public interface TransactionService {
 

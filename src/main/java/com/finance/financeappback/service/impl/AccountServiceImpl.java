@@ -1,7 +1,7 @@
 package com.finance.financeappback.service.impl;
 
 import com.finance.financeappback.dao.AccountRepository;
-import com.finance.financeappback.dto.AccountDTO;
+import com.finance.financeappback.dto.response.AccountDTO;
 import com.finance.financeappback.exception.ResourceNotFoundException;
 import com.finance.financeappback.mapper.EntityMapper;
 import com.finance.financeappback.entity.Account;

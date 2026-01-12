@@ -2,8 +2,8 @@ package com.finance.financeappback.service.impl;
 
 import com.finance.financeappback.dao.AccountRepository;
 import com.finance.financeappback.dao.TransactionRepository;
-import com.finance.financeappback.dto.TransactionDTO;
-import com.finance.financeappback.dto.TransactionRequest;
+import com.finance.financeappback.dto.response.TransactionDTO;
+import com.finance.financeappback.dto.request.TransactionRequest;
 import com.finance.financeappback.exception.InsufficientBalanceException;
 import com.finance.financeappback.exception.ResourceNotFoundException;
 import com.finance.financeappback.mapper.EntityMapper;

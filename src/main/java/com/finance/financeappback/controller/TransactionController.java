@@ -1,8 +1,8 @@
 package com.finance.financeappback.controller;
 
 import com.finance.financeappback.util.ApiResponse;
-import com.finance.financeappback.dto.TransactionDTO;
-import com.finance.financeappback.dto.TransactionRequest;
+import com.finance.financeappback.dto.response.TransactionDTO;
+import com.finance.financeappback.dto.request.TransactionRequest;
 import com.finance.financeappback.service.TransactionService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

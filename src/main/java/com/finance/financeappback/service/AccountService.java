@@ -1,6 +1,6 @@
 package com.finance.financeappback.service;
 
-import com.finance.financeappback.dto.AccountDTO;
+import com.finance.financeappback.dto.response.AccountDTO;
 
 import java.math.BigDecimal;
 
