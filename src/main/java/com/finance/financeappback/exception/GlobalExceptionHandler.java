@@ -1,6 +1,6 @@
 package com.finance.financeappback.exception;
 
-import com.finance.financeappback.dto.ApiResponse;
+import com.finance.financeappback.util.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

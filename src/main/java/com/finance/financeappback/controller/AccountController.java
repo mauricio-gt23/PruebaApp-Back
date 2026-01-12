@@ -1,7 +1,7 @@
 package com.finance.financeappback.controller;
 
 import com.finance.financeappback.dto.AccountDTO;
-import com.finance.financeappback.dto.ApiResponse;
+import com.finance.financeappback.util.ApiResponse;
 import com.finance.financeappback.service.AccountService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

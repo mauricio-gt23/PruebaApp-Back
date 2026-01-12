@@ -1,4 +1,4 @@
-package com.finance.financeappback.dto;
+package com.finance.financeappback.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;

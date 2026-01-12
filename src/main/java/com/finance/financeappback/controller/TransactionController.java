@@ -1,6 +1,6 @@
 package com.finance.financeappback.controller;
 
-import com.finance.financeappback.dto.ApiResponse;
+import com.finance.financeappback.util.ApiResponse;
 import com.finance.financeappback.dto.TransactionDTO;
 import com.finance.financeappback.dto.TransactionRequest;
 import com.finance.financeappback.service.TransactionService;
